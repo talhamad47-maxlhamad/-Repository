@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>مرجع المحاسب</title>
+<script>try{var t=localStorage.getItem('theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,300;9..144,500&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div id="app"><p class="boot muted">جارٍ التحميل…</p></div>
+<noscript><p style="padding:24px">يحتاج الموقع إلى تفعيل JavaScript.</p></noscript>
+<script>
+(function () {
+  var files = ['config.js', 'art.js', 'md.js', 'crypto.js', 'zip.js', 'app-core.js', 'app-ai.js', 'app-views.js', 'app-supabase.js', 'app-admin.js'];
+  var app = document.getElementById('app'), failed = false;
+  function fail(m) { failed = true; app.innerHTML = '<p class="boot" style="padding:24px;line-height:1.8">' + m + '</p>'; }
+  /* يعمل سواء كانت الملفات داخل مجلد assets أو مباشرة بجانب index.html */
+  fetch('assets/app-core.js', { method: 'HEAD', cache: 'no-store' })
+    .then(function (r) { return r.ok ? 'assets/' : ''; }, function () { return ''; })
+    .then(function (base) {
+      var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = base + 'style.css'; document.head.appendChild(l);
+      var last = null;
+      files.forEach(function (f) {
+        var sc = document.createElement('script'); sc.src = base + f; sc.async = false;
+        sc.onerror = function () { if (!failed) fail('تعذّر تحميل الملف: ' + f + '<br>تأكد أنه مرفوع في المستودع بجانب index.html (أو داخل مجلد assets).'); };
+        document.body.appendChild(sc); last = sc;
+      });
+      last.onload = function () {
+        if (failed) return;
+        if (!window.A) return fail('تعذّر تشغيل الموقع: خطأ في أحد الملفات. افتح F12 ثم Console وأرسل الخطأ.');
+        try { A.start(); } catch (e) { fail('خطأ في بدء الموقع: ' + (e && e.message)); }
+      };
+    });
+})();
+</script>
+</body>
+</html>
