@@ -13,7 +13,7 @@
     if (own) return 'own';
     return (S.manifest && S.manifest.ai && S.manifest.ai.key) ? 'vault' : 'none';
   };
-  var GEM = { base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-2.5-flash' };
+  var GEM = { base: 'https://generativelanguage.googleapis.com/v1beta', model: 'gemini-3.8-flash' };
   A.AI_MODEL_DEFAULT = AI.model;
   A.AI_MODEL_RE = /^[A-Za-z0-9._:\/\-]{3,100}$/;
   /* مزوّدون متوافقون مع واجهة OpenAI (Chat Completions): بلا بحث في الويب */
@@ -26,12 +26,12 @@
   A.AI_DEFAULTS = { anthropic: AI.model, gemini: GEM.model };
   A.AI_NAMES = { anthropic: 'Anthropic', gemini: 'Google AI Studio' };
   Object.keys(COMPAT).forEach(function (k) { A.AI_DEFAULTS[k] = COMPAT[k].model; A.AI_NAMES[k] = COMPAT[k].name; });
-  A.AI_KEY_HELP = 'المزوّدون المدعومون: Anthropic (يبدأ بـ sk-ant-) وGoogle AI Studio (AIza) وOpenAI (sk-) وGroq (gsk_) وDeepSeek (sk-) وOpenRouter (sk-or-v1-).';
+  A.AI_KEY_HELP = 'المزوّدون المدعومون: Anthropic (يبدأ بـ sk-ant-) وGoogle AI Studio (AQ. أو AIza) وOpenAI (sk-) وGroq (gsk_) وDeepSeek (sk-) وOpenRouter (sk-or-v1-).';
   /** يحدد مزوّد الخدمة من شكل المفتاح، أو null */
   A.aiProvider = function (key) {
     key = (key || '').trim();
     if (/^sk-ant-[A-Za-z0-9_\-]{20,300}$/.test(key)) return 'anthropic';
-    if (/^AIza[0-9A-Za-z_\-]{30,60}$/.test(key)) return 'gemini';
+    if (/^AIza[0-9A-Za-z_\-]{30,60}$/.test(key) || /^AQ\.[0-9A-Za-z_\-.]{30,300}$/.test(key)) return 'gemini';
     var order = ['openrouter', 'groq', 'deepseek', 'openai'];
     for (var i = 0; i < order.length; i++) if (COMPAT[order[i]].re.test(key)) return order[i];
     return null;

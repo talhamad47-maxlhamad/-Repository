@@ -241,7 +241,7 @@
       '<div><label for="w_pass2">تأكيد كلمة المرور</label><input id="w_pass2" type="password" dir="ltr" autocomplete="new-password"></div></div>' +
       '<p class="hint">' + MIN_PW + ' أحرف على الأقل، والأفضل أطول مع أرقام ورموز. <b>لا يمكن استرجاعها</b> إن نسيتها (التشفير حقيقي)، فاحفظها في مكان آمن.</p></section>' +
       '<section class="panel up-form"><h2>٢. الأدلة</h2>' + dropHtml() + '<div id="wGuides"></div></section>' +
-      '<section class="panel"><h2>٣. المساعد الذكي (اختياري)</h2><div class="grid-form"><div><label for="w_key">مفتاح API</label><input id="w_key" type="password" dir="ltr" placeholder="sk-ant-... أو AIza... أو sk-... أو gsk_..." spellcheck="false" autocomplete="off"></div>' +
+      '<section class="panel"><h2>٣. المساعد الذكي (اختياري)</h2><div class="grid-form"><div><label for="w_key">مفتاح API</label><input id="w_key" type="password" dir="ltr" placeholder="sk-ant-... أو AQ.... أو AIza... أو sk-... أو gsk_..." spellcheck="false" autocomplete="off"></div>' +
       '<div><label for="w_model">النموذج</label><input id="w_model" dir="ltr" list="aiModels" placeholder="' + A.AI_MODEL_DEFAULT + '" spellcheck="false" autocomplete="off" maxlength="100"></div></div>' + A.MODEL_LIST +
       '<p class="hint">يمكنك تركه فارغاً وإضافته لاحقاً من الصفحة الرئيسية. تنبيه: أي مستخدم مسجّل يستطيع استخراج المفتاح، فحدّد سقف إنفاق صغيراً في لوحة Anthropic.</p></section>' +
       '<section class="panel"><h2>٤. حساب Supabase</h2><div class="grid-form"><div><label for="w_sbem">إيميل Supabase</label><input id="w_sbem" type="email" dir="ltr" autocomplete="off"></div><div><label for="w_sbpw">كلمة سر Supabase</label><input id="w_sbpw" type="password" dir="ltr" autocomplete="off"></div></div><p class="hint">حساب المدير الذي أنشأته في لوحة Supabase. يُستعمل مرة واحدة للرفع ولا يُحفظ.</p></section>' +
@@ -274,7 +274,7 @@
       if (!validPw(W.pass)) return fail('كلمة المرور يجب ألا تقل عن ' + MIN_PW + ' أحرف.');
       if (W.pass !== W.pass2) return fail('كلمتا المرور غير متطابقتين.');
       if (key && !A.aiProvider(key)) return fail('المفتاح غير صالح. ' + A.AI_KEY_HELP + ' اتركه فارغاً إن لم يكن جاهزاً.');
-      if (model && !A.AI_MODEL_RE.test(model)) return fail('اسم النموذج غير صالح. اكتبه كما يظهر عند مزوّد الخدمة، مثل claude-sonnet-5-5 أو gemini-2.5-flash أو gpt-6-luna.');
+      if (model && !A.AI_MODEL_RE.test(model)) return fail('اسم النموذج غير صالح. اكتبه كما يظهر عند مزوّد الخدمة، مثل claude-sonnet-5-5 أو gemini-3.8-flash أو gpt-6-luna.');
       var sbEm = $('#w_sbem').value.trim(), sbPw = $('#w_sbpw').value;
       if (!sbEm || !sbPw) return fail('اكتب إيميل وكلمة سر Supabase في الخطوة ٤.');
       A.busy(btn, 'جارٍ التشفير… قد يستغرق لحظات');
