@@ -173,6 +173,19 @@
     });
   }
 
+  /* روابط #قسم داخل srcdoc تُحَلّ على عنوان الموقع وتعيد تحميله؛ نحوّلها إلى تمرير داخل الدليل */
+  function fixAnchors(fr) {
+    var d = fr.contentDocument; if (!d) return;
+    d.addEventListener('click', function (ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null; if (!a) return;
+      var h = a.getAttribute('href') || ''; if (h.charAt(0) !== '#') return;
+      ev.preventDefault();
+      var id = ''; try { id = decodeURIComponent(h.slice(1)); } catch (e) { id = h.slice(1); }
+      var t = id ? (d.getElementById(id) || d.getElementsByName(id)[0]) : d.documentElement;
+      if (t && t.scrollIntoView) t.scrollIntoView({ behavior: 'smooth' });
+    });
+  }
+
   /* ---------- عارض الأدلة ---------- */
   A.views.guide = async function (id) {
     var gs = S.manifest.guides || [], g = gs.filter(function (x) { return x.id === id; })[0];
@@ -197,7 +210,15 @@
       }
       if (!shown) {
         var fr = document.createElement('iframe');
-        fr.className = 'guide-frame'; fr.title = g.title; fr.src = url;
+        fr.className = 'guide-frame'; fr.title = g.title;
+        if (g.kind === 'pdf') { fr.src = url; }
+        else {
+          /* بعض متصفحات الجوال تحمّل رابط blob بدل عرضه داخل iframe؛ srcdoc يُعرض دائماً داخل الصفحة */
+          var html = await (await fetch(url)).text();
+          if (A.parseHash().parts[1] !== id) return;
+          fr.srcdoc = html;
+          fr.addEventListener('load', function () { try { fixAnchors(fr); } catch (e3) {} });
+        }
         wrap.innerHTML = ''; wrap.appendChild(fr);
       }
       if (g.kind === 'pdf') { var o = $('#openTab'); if (o) { o.href = url; o.hidden = false; } }

@@ -394,3 +394,4 @@ body.viewer-body #app,body.chat #app{display:flex;flex-direction:column;flex:1;m
 .ai-form.two .ai-field label{margin:0 0 6px}
 .ai-form.two input{width:100%}
 .ai-form #ownModel{max-width:260px}
+[hidden]{display:none!important}
